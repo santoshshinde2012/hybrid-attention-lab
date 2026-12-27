@@ -1,0 +1,22 @@
+{
+  "cpu": "Apple M5 Max",
+  "memory_gb": 38.7,
+  "threads_used": 4,
+  "os": "Darwin",
+  "os_version": "27.3",
+  "python": "3.12.13",
+  "device": "mps",
+  "torch": "2.16.0",
+  "numpy": "2.5.5",
+  "matplotlib": "3.11.2",
+  "psutil": "7.2.2",
+  "device_check": {
+    "model": "3:1 Hybrid",
+    "steps": 30,
+    "batch": 32,
+    "length": 128,
+    "cpu_seconds": 2.39,
+    "mps_seconds": 0.35,
+    "mps_speedup": 6.8
+  }
+}

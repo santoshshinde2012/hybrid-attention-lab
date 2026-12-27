@@ -1,0 +1,213 @@
+{
+  "setup": {
+    "d_model": 256,
+    "layers": 8,
+    "heads": 8,
+    "decode_tokens": 16,
+    "repeats": 2,
+    "device": "mps",
+    "timing": "best of repeats, after reading the prompt in one pass per layer"
+  },
+  "runs": [
+    {
+      "model": "Softmax MHA",
+      "length": 256,
+      "device": "mps",
+      "ms_per_token": 4.293731748475693,
+      "tokens_per_second": 232.89764209303655,
+      "prefill_seconds": 0.004903583001578227,
+      "cache_bytes": 4456448.0,
+      "parameters": 4307968.0
+    },
+    {
+      "model": "GQA",
+      "length": 256,
+      "device": "mps",
+      "ms_per_token": 4.271536499800277,
+      "tokens_per_second": 234.10779705306433,
+      "prefill_seconds": 0.005405374977272004,
+      "cache_bytes": 1114112.0,
+      "parameters": 3521536.0
+    },
+    {
+      "model": "MLA",
+      "length": 256,
+      "device": "mps",
+      "ms_per_token": 3.686526062665507,
+      "tokens_per_second": 271.2580849833894,
+      "prefill_seconds": 0.005790333001641557,
+      "cache_bytes": 1114112.0,
+      "parameters": 4045824.0
+    },
+    {
+      "model": "Gated DeltaNet",
+      "length": 256,
+      "device": "mps",
+      "ms_per_token": 1.5115598744159797,
+      "tokens_per_second": 661.5682361814277,
+      "prefill_seconds": 0.007798959006322548,
+      "cache_bytes": 335872.0,
+      "parameters": 4364928.0
+    },
+    {
+      "model": "3:1 Hybrid",
+      "length": 256,
+      "device": "mps",
+      "ms_per_token": 3.2644661241647555,
+      "tokens_per_second": 306.32880292358965,
+      "prefill_seconds": 0.00422645898652263,
+      "cache_bytes": 530432.0,
+      "parameters": 4285152.0
+    },
+    {
+      "model": "Softmax MHA",
+      "length": 1024,
+      "device": "mps",
+      "ms_per_token": 2.9410234365059296,
+      "tokens_per_second": 340.0176916604397,
+      "prefill_seconds": 0.01092616599635221,
+      "cache_bytes": 17039360.0,
+      "parameters": 4504576.0
+    },
+    {
+      "model": "GQA",
+      "length": 1024,
+      "device": "mps",
+      "ms_per_token": 3.7410520617413567,
+      "tokens_per_second": 267.30448641084337,
+      "prefill_seconds": 0.010183083999436349,
+      "cache_bytes": 4259840.0,
+      "parameters": 3718144.0
+    },
+    {
+      "model": "MLA",
+      "length": 1024,
+      "device": "mps",
+      "ms_per_token": 3.6539140637614764,
+      "tokens_per_second": 273.67912396126866,
+      "prefill_seconds": 0.011237750004511327,
+      "cache_bytes": 4259840.0,
+      "parameters": 4242432.0
+    },
+    {
+      "model": "Gated DeltaNet",
+      "length": 1024,
+      "device": "mps",
+      "ms_per_token": 1.393427062794217,
+      "tokens_per_second": 717.6550726628749,
+      "prefill_seconds": 0.027655041019897908,
+      "cache_bytes": 335872.0,
+      "parameters": 4561536.0
+    },
+    {
+      "model": "3:1 Hybrid",
+      "length": 1024,
+      "device": "mps",
+      "ms_per_token": 3.7000234387960518,
+      "tokens_per_second": 270.26855817037455,
+      "prefill_seconds": 0.02502095900126733,
+      "cache_bytes": 1316864.0,
+      "parameters": 4481760.0
+    },
+    {
+      "model": "Softmax MHA",
+      "length": 2048,
+      "device": "mps",
+      "ms_per_token": 3.119208313364652,
+      "tokens_per_second": 320.59416991015655,
+      "prefill_seconds": 0.035605582990683615,
+      "cache_bytes": 33816576.0,
+      "parameters": 4766720.0
+    },
+    {
+      "model": "GQA",
+      "length": 2048,
+      "device": "mps",
+      "ms_per_token": 4.078807251062244,
+      "tokens_per_second": 245.1697122337835,
+      "prefill_seconds": 0.03336008300539106,
+      "cache_bytes": 8454144.0,
+      "parameters": 3980288.0
+    },
+    {
+      "model": "MLA",
+      "length": 2048,
+      "device": "mps",
+      "ms_per_token": 4.512002562478301,
+      "tokens_per_second": 221.63107980389344,
+      "prefill_seconds": 0.03975783399073407,
+      "cache_bytes": 8454144.0,
+      "parameters": 4504576.0
+    },
+    {
+      "model": "Gated DeltaNet",
+      "length": 2048,
+      "device": "mps",
+      "ms_per_token": 1.7644609379203757,
+      "tokens_per_second": 566.7453319644567,
+      "prefill_seconds": 0.10067516699200496,
+      "cache_bytes": 335872.0,
+      "parameters": 4823680.0
+    },
+    {
+      "model": "3:1 Hybrid",
+      "length": 2048,
+      "device": "mps",
+      "ms_per_token": 5.031643249822082,
+      "tokens_per_second": 198.74222999322535,
+      "prefill_seconds": 0.09026087500387803,
+      "cache_bytes": 2365440.0,
+      "parameters": 4743904.0
+    },
+    {
+      "model": "Softmax MHA",
+      "length": 4096,
+      "device": "mps",
+      "ms_per_token": 6.5347865001967875,
+      "tokens_per_second": 153.02718764719953,
+      "prefill_seconds": 0.14773391699418426,
+      "cache_bytes": 67371008.0,
+      "parameters": 5291008.0
+    },
+    {
+      "model": "GQA",
+      "length": 4096,
+      "device": "mps",
+      "ms_per_token": 9.379174500281806,
+      "tokens_per_second": 106.61919126997307,
+      "prefill_seconds": 0.2587612080096733,
+      "cache_bytes": 16842752.0,
+      "parameters": 4504576.0
+    },
+    {
+      "model": "MLA",
+      "length": 4096,
+      "device": "mps",
+      "ms_per_token": 9.258947937269113,
+      "tokens_per_second": 108.0036313817902,
+      "prefill_seconds": 0.21627133298898116,
+      "cache_bytes": 16842752.0,
+      "parameters": 5028864.0
+    },
+    {
+      "model": "Gated DeltaNet",
+      "length": 4096,
+      "device": "mps",
+      "ms_per_token": 2.3476015630876645,
+      "tokens_per_second": 425.9666613463819,
+      "prefill_seconds": 0.5363623750163242,
+      "cache_bytes": 335872.0,
+      "parameters": 5347968.0
+    },
+    {
+      "model": "3:1 Hybrid",
+      "length": 4096,
+      "device": "mps",
+      "ms_per_token": 7.148799499191227,
+      "tokens_per_second": 139.88362663033618,
+      "prefill_seconds": 0.46660524999606423,
+      "cache_bytes": 4462592.0,
+      "parameters": 5268192.0
+    }
+  ]
+}

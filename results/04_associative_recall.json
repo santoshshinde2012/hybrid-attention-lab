@@ -1,0 +1,309 @@
+{
+  "setup": {
+    "keys": 32,
+    "values": 32,
+    "pairs": [
+      4,
+      8,
+      12,
+      16,
+      24
+    ],
+    "steps": 800,
+    "batch": 64,
+    "seeds": [
+      0
+    ],
+    "d_model": 64,
+    "layers": 2,
+    "heads": 4,
+    "d_state": 16,
+    "learning_rate": 0.002,
+    "qk_norm": true,
+    "device": "mps",
+    "chance_accuracy": 0.03125,
+    "note": "With 2 layers the 3:1 pattern (three Gated DeltaNet layers, one MLA layer) places only Gated DeltaNet layers, so here the hybrid is pure Gated DeltaNet."
+  },
+  "runs": [
+    {
+      "model": "Softmax MHA",
+      "pairs": 4,
+      "length": 16,
+      "seed": 0,
+      "accuracy": 1.0,
+      "parameters": 76032,
+      "layers": [
+        "mha",
+        "mha"
+      ],
+      "train_seconds": 3.5,
+      "final_loss": 0.0026253359392285347
+    },
+    {
+      "model": "Linear attention",
+      "pairs": 4,
+      "length": 16,
+      "seed": 0,
+      "accuracy": 0.9990234375,
+      "parameters": 77504,
+      "layers": [
+        "linear",
+        "linear"
+      ],
+      "train_seconds": 3.4,
+      "final_loss": 0.010716219432651997
+    },
+    {
+      "model": "Gated DeltaNet",
+      "pairs": 4,
+      "length": 16,
+      "seed": 0,
+      "accuracy": 0.982421875,
+      "parameters": 78544,
+      "layers": [
+        "gated_delta",
+        "gated_delta"
+      ],
+      "train_seconds": 4.8,
+      "final_loss": 0.06542912125587463
+    },
+    {
+      "model": "3:1 Hybrid",
+      "pairs": 4,
+      "length": 16,
+      "seed": 0,
+      "accuracy": 0.982421875,
+      "parameters": 78544,
+      "layers": [
+        "gated_delta",
+        "gated_delta"
+      ],
+      "train_seconds": 4.7,
+      "final_loss": 0.06542894244194031
+    },
+    {
+      "model": "Softmax MHA",
+      "pairs": 8,
+      "length": 32,
+      "seed": 0,
+      "accuracy": 1.0,
+      "parameters": 77056,
+      "layers": [
+        "mha",
+        "mha"
+      ],
+      "train_seconds": 3.3,
+      "final_loss": 0.002325905952602625
+    },
+    {
+      "model": "Linear attention",
+      "pairs": 8,
+      "length": 32,
+      "seed": 0,
+      "accuracy": 0.995849609375,
+      "parameters": 78528,
+      "layers": [
+        "linear",
+        "linear"
+      ],
+      "train_seconds": 4.5,
+      "final_loss": 0.01641525700688362
+    },
+    {
+      "model": "Gated DeltaNet",
+      "pairs": 8,
+      "length": 32,
+      "seed": 0,
+      "accuracy": 0.974853515625,
+      "parameters": 79568,
+      "layers": [
+        "gated_delta",
+        "gated_delta"
+      ],
+      "train_seconds": 6.2,
+      "final_loss": 0.10593931376934052
+    },
+    {
+      "model": "3:1 Hybrid",
+      "pairs": 8,
+      "length": 32,
+      "seed": 0,
+      "accuracy": 0.974853515625,
+      "parameters": 79568,
+      "layers": [
+        "gated_delta",
+        "gated_delta"
+      ],
+      "train_seconds": 5.8,
+      "final_loss": 0.1059403270483017
+    },
+    {
+      "model": "Softmax MHA",
+      "pairs": 12,
+      "length": 48,
+      "seed": 0,
+      "accuracy": 0.9957682490348816,
+      "parameters": 78080,
+      "layers": [
+        "mha",
+        "mha"
+      ],
+      "train_seconds": 4.0,
+      "final_loss": 0.08179736882448196
+    },
+    {
+      "model": "Linear attention",
+      "pairs": 12,
+      "length": 48,
+      "seed": 0,
+      "accuracy": 0.9820963740348816,
+      "parameters": 79552,
+      "layers": [
+        "linear",
+        "linear"
+      ],
+      "train_seconds": 5.1,
+      "final_loss": 0.08893536776304245
+    },
+    {
+      "model": "Gated DeltaNet",
+      "pairs": 12,
+      "length": 48,
+      "seed": 0,
+      "accuracy": 0.2101237028837204,
+      "parameters": 80592,
+      "layers": [
+        "gated_delta",
+        "gated_delta"
+      ],
+      "train_seconds": 7.0,
+      "final_loss": 2.7210190296173096
+    },
+    {
+      "model": "3:1 Hybrid",
+      "pairs": 12,
+      "length": 48,
+      "seed": 0,
+      "accuracy": 0.2091471403837204,
+      "parameters": 80592,
+      "layers": [
+        "gated_delta",
+        "gated_delta"
+      ],
+      "train_seconds": 7.0,
+      "final_loss": 2.7256739139556885
+    },
+    {
+      "model": "Softmax MHA",
+      "pairs": 16,
+      "length": 64,
+      "seed": 0,
+      "accuracy": 1.0,
+      "parameters": 79104,
+      "layers": [
+        "mha",
+        "mha"
+      ],
+      "train_seconds": 4.5,
+      "final_loss": 0.007444726303219795
+    },
+    {
+      "model": "Linear attention",
+      "pairs": 16,
+      "length": 64,
+      "seed": 0,
+      "accuracy": 0.3336181640625,
+      "parameters": 80576,
+      "layers": [
+        "linear",
+        "linear"
+      ],
+      "train_seconds": 5.5,
+      "final_loss": 2.1131978034973145
+    },
+    {
+      "model": "Gated DeltaNet",
+      "pairs": 16,
+      "length": 64,
+      "seed": 0,
+      "accuracy": 0.1732177734375,
+      "parameters": 81616,
+      "layers": [
+        "gated_delta",
+        "gated_delta"
+      ],
+      "train_seconds": 7.8,
+      "final_loss": 2.9440808296203613
+    },
+    {
+      "model": "3:1 Hybrid",
+      "pairs": 16,
+      "length": 64,
+      "seed": 0,
+      "accuracy": 0.1732177734375,
+      "parameters": 81616,
+      "layers": [
+        "gated_delta",
+        "gated_delta"
+      ],
+      "train_seconds": 8.2,
+      "final_loss": 2.944077968597412
+    },
+    {
+      "model": "Softmax MHA",
+      "pairs": 24,
+      "length": 96,
+      "seed": 0,
+      "accuracy": 0.128173828125,
+      "parameters": 81152,
+      "layers": [
+        "mha",
+        "mha"
+      ],
+      "train_seconds": 5.7,
+      "final_loss": 2.9102373123168945
+    },
+    {
+      "model": "Linear attention",
+      "pairs": 24,
+      "length": 96,
+      "seed": 0,
+      "accuracy": 0.7029622197151184,
+      "parameters": 82624,
+      "layers": [
+        "linear",
+        "linear"
+      ],
+      "train_seconds": 7.5,
+      "final_loss": 0.9677963256835938
+    },
+    {
+      "model": "Gated DeltaNet",
+      "pairs": 24,
+      "length": 96,
+      "seed": 0,
+      "accuracy": 0.1270345002412796,
+      "parameters": 83664,
+      "layers": [
+        "gated_delta",
+        "gated_delta"
+      ],
+      "train_seconds": 12.5,
+      "final_loss": 3.1346747875213623
+    },
+    {
+      "model": "3:1 Hybrid",
+      "pairs": 24,
+      "length": 96,
+      "seed": 0,
+      "accuracy": 0.1270345002412796,
+      "parameters": 83664,
+      "layers": [
+        "gated_delta",
+        "gated_delta"
+      ],
+      "train_seconds": 13.0,
+      "final_loss": 3.1346843242645264
+    }
+  ]
+}

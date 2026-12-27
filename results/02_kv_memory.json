@@ -1,0 +1,122 @@
+{
+  "reference_config": {
+    "layers": 32,
+    "d_model": 4096,
+    "n_heads": 32,
+    "d_head": 128,
+    "gqa_kv_heads": 8,
+    "mla_latent": 512,
+    "mla_rope_key": 64,
+    "bytes": 2
+  },
+  "analytical": [
+    {
+      "length": 1024,
+      "Softmax MHA": 536870912.0,
+      "GQA": 134217728.0,
+      "MLA": 37748736.0,
+      "Gated DeltaNet": 33554432.0,
+      "3:1 Hybrid": 34603008.0
+    },
+    {
+      "length": 4096,
+      "Softmax MHA": 2147483648.0,
+      "GQA": 536870912.0,
+      "MLA": 150994944.0,
+      "Gated DeltaNet": 33554432.0,
+      "3:1 Hybrid": 62914560.0
+    },
+    {
+      "length": 16384,
+      "Softmax MHA": 8589934592.0,
+      "GQA": 2147483648.0,
+      "MLA": 603979776.0,
+      "Gated DeltaNet": 33554432.0,
+      "3:1 Hybrid": 176160768.0
+    },
+    {
+      "length": 65536,
+      "Softmax MHA": 34359738368.0,
+      "GQA": 8589934592.0,
+      "MLA": 2415919104.0,
+      "Gated DeltaNet": 33554432.0,
+      "3:1 Hybrid": 629145600.0
+    },
+    {
+      "length": 262144,
+      "Softmax MHA": 137438953472.0,
+      "GQA": 34359738368.0,
+      "MLA": 9663676416.0,
+      "Gated DeltaNet": 33554432.0,
+      "3:1 Hybrid": 2441084928.0
+    },
+    {
+      "length": 1048576,
+      "Softmax MHA": 549755813888.0,
+      "GQA": 137438953472.0,
+      "MLA": 38654705664.0,
+      "Gated DeltaNet": 33554432.0,
+      "3:1 Hybrid": 9688842240.0
+    }
+  ],
+  "poc_config": {
+    "layers": 4,
+    "d_model": 64,
+    "n_heads": 4,
+    "gqa_kv_heads": 2,
+    "mla_latent": 32,
+    "bytes": 4
+  },
+  "poc_formula": [
+    {
+      "length": 1024,
+      "Softmax MHA": 2097152.0,
+      "GQA": 1048576.0,
+      "MLA": 524288.0,
+      "Gated DeltaNet": 25600.0,
+      "3:1 Hybrid": 150272.0
+    },
+    {
+      "length": 4096,
+      "Softmax MHA": 8388608.0,
+      "GQA": 4194304.0,
+      "MLA": 2097152.0,
+      "Gated DeltaNet": 25600.0,
+      "3:1 Hybrid": 543488.0
+    },
+    {
+      "length": 16384,
+      "Softmax MHA": 33554432.0,
+      "GQA": 16777216.0,
+      "MLA": 8388608.0,
+      "Gated DeltaNet": 25600.0,
+      "3:1 Hybrid": 2116352.0
+    }
+  ],
+  "poc_measured": [
+    {
+      "length": 1024,
+      "Softmax MHA": 2097152.0,
+      "GQA": 1048576.0,
+      "MLA": 524288.0,
+      "Gated DeltaNet": 25600.0,
+      "3:1 Hybrid": 150272.0
+    },
+    {
+      "length": 4096,
+      "Softmax MHA": 8388608.0,
+      "GQA": 4194304.0,
+      "MLA": 2097152.0,
+      "Gated DeltaNet": 25600.0,
+      "3:1 Hybrid": 543488.0
+    },
+    {
+      "length": 16384,
+      "Softmax MHA": 33554432.0,
+      "GQA": 16777216.0,
+      "MLA": 8388608.0,
+      "Gated DeltaNet": 25600.0,
+      "3:1 Hybrid": 2116352.0
+    }
+  ]
+}

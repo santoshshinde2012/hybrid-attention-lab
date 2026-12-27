@@ -1,0 +1,63 @@
+{
+  "setup": {
+    "task": "copy 32 random symbols after a separator",
+    "symbols": 16,
+    "copy_length": 32,
+    "steps": 600,
+    "batch": 64,
+    "context_for_decode": 4096,
+    "device": "mps"
+  },
+  "runs": [
+    {
+      "model": "Softmax MHA",
+      "loss": 0.0013923433143645525,
+      "accuracy": 1.0,
+      "parameters": 399040,
+      "train_seconds": 6.3,
+      "decode_ms_per_token_at_context": 3.6624322810894228,
+      "memory_bytes_at_context_fp16": 4194304.0,
+      "memory_bytes_at_1m_fp16": 1073741824.0
+    },
+    {
+      "model": "MLA",
+      "loss": 0.001569358049891889,
+      "accuracy": 1.0,
+      "parameters": 390848,
+      "train_seconds": 5.7,
+      "decode_ms_per_token_at_context": 4.187092468782794,
+      "memory_bytes_at_context_fp16": 1048576.0,
+      "memory_bytes_at_1m_fp16": 268435456.0
+    },
+    {
+      "model": "Linear attention",
+      "loss": 0.0016603381372988224,
+      "accuracy": 1.0,
+      "parameters": 401984,
+      "train_seconds": 7.4,
+      "decode_ms_per_token_at_context": 1.3107851564200246,
+      "memory_bytes_at_context_fp16": 12800.0,
+      "memory_bytes_at_1m_fp16": 12800.0
+    },
+    {
+      "model": "Gated DeltaNet",
+      "loss": 0.002307299757376313,
+      "accuracy": 1.0,
+      "parameters": 404064,
+      "train_seconds": 12.4,
+      "decode_ms_per_token_at_context": 1.7593710936125717,
+      "memory_bytes_at_context_fp16": 12800.0,
+      "memory_bytes_at_1m_fp16": 12800.0
+    },
+    {
+      "model": "3:1 Hybrid",
+      "loss": 0.00198312196880579,
+      "accuracy": 1.0,
+      "parameters": 400760,
+      "train_seconds": 9.8,
+      "decode_ms_per_token_at_context": 5.078106750261213,
+      "memory_bytes_at_context_fp16": 271744.0,
+      "memory_bytes_at_1m_fp16": 67118464.0
+    }
+  ]
+}
