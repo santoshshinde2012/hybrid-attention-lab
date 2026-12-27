@@ -31,6 +31,52 @@ Measured on an Apple M5 Max (18 cores, 36 GB RAM) on the Apple GPU (MPS), Python
 
 In the associative-recall experiment the models have 2 layers, so the 3:1 hybrid contains only Gated DeltaNet layers and matches Gated DeltaNet (noted in the result file).
 
+## Measured Result Snapshots
+
+All charts below were drawn by `python -m poc figures` from the saved measurements in `results/*.json`.
+
+### Six tokens by hand
+
+![Cache growth and reads after six tokens for softmax, linear and delta memories](figures/by_hand_reads.png)
+
+*A is written twice (A=3, then A=7): the softmax cache keeps both writes, while the delta rule replaces the old value of A.*
+
+### Decode memory
+
+![Decode memory against context length for KV caches and recurrent states](figures/kv_memory.png)
+
+*KV caches grow with context length while recurrent states stay flat; at 1,048,576 tokens the analytical fp16 memory is 549.8 GB for softmax MHA and 33.6 MB for Gated DeltaNet.*
+
+### Decode latency
+
+![Milliseconds per token and cache size against context length](figures/decode_latency.png)
+
+*At 4,096 tokens of context, Gated DeltaNet decodes fastest at 2.348 ms per token, and its cache stays constant in size.*
+
+### Associative recall
+
+![Recall accuracy against number of key-value pairs](figures/associative_recall.png)
+
+*With 16 pairs, softmax MHA recalls with accuracy 1.000, linear attention 0.334 and Gated DeltaNet 0.173; with 2 layers the 3:1 hybrid holds only Gated DeltaNet layers.*
+
+### State capacity and overwriting
+
+![Recall similarity against pairs written, and overwrite test](figures/state_capacity.png)
+
+*When one key is written 3 times, the delta and gated delta rules read back the newest value (cosine similarity 1.00), while linear and gated linear reads mix old and new values.*
+
+### Key collisions
+
+![Recall similarity against key overlap](figures/collisions.png)
+
+*With 16 pairs in a state of size 16, every rule reads back a blurrier value as the keys overlap more.*
+
+### Long-context copy task
+
+![Copy accuracy, decode speed and decode memory for five mixers](figures/long_context_lm.png)
+
+*All five models reach copy accuracy 1.000; at 1M tokens, decode memory is 1.07 GB for softmax MHA and 12.8 KB for linear attention and Gated DeltaNet.*
+
 ## Architecture and SOLID Design
 
 | Module | Responsibility |
@@ -103,6 +149,7 @@ hybrid-attention-lab/
 │   ├── figures.py
 │   ├── results.py
 │   └── __main__.py       # python -m poc
+├── figures/              # measured result charts (PNG)
 ├── results/              # measured outputs (JSON)
 ├── tests/
 ├── pyproject.toml
