@@ -4,7 +4,6 @@ from typing import ClassVar
 
 import torch
 from torch import Tensor, nn
-from torch.nn import functional as F
 
 from .base import Cache, KVCache, LatentCache, SequenceMixer
 
@@ -181,7 +180,3 @@ class MultiHeadLatentAttention(SequenceMixer):
 
     def cache_bytes_per_token(self, dtype_bytes: int = 2) -> float:
         return float(self.d_latent * dtype_bytes)
-
-
-def normalize_keys(x: Tensor) -> Tensor:
-    return F.normalize(x, dim=-1)

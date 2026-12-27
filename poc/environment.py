@@ -99,14 +99,6 @@ def compare_devices() -> dict[str, object]:
     return report
 
 
-def peak_memory_mb() -> float:
-    """Highest memory this process has used so far, in MB."""
-    import resource
-
-    peak = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
-    return peak / 1e6 if platform.system() == "Darwin" else peak / 1e3
-
-
 def _cpu_name() -> str:
     if platform.system() == "Darwin":
         try:
